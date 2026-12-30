@@ -9,7 +9,7 @@ import torch
 
 from src.acceptance import track_acceptance
 from src.models import greedy_kwargs
-from src.timing import FirstTokenStreamer, sync
+from src.timing import FirstTokenStreamer, decode_tokens_per_s, sync
 
 
 @dataclass
@@ -28,14 +28,6 @@ class DecodeResult:
 
 def _new_token_ids(output_ids: torch.Tensor, prompt_len: int) -> list[int]:
     return output_ids[0, prompt_len:].tolist()
-
-
-def _decode_tokens_per_s(new_tokens: int, total_s: float, ttft_s: float | None) -> float | None:
-    if new_tokens <= 1:
-        return None
-    decode_s = total_s if ttft_s is None else max(total_s - ttft_s, 1e-9)
-    # Tokens after the first generated token, divided by time after TTFT.
-    return (new_tokens - 1) / decode_s
 
 
 def _run_generate(model, encoded, tokenizer, max_new_tokens: int, extra: dict | None = None) -> DecodeResult:
@@ -58,7 +50,9 @@ def _run_generate(model, encoded, tokenizer, max_new_tokens: int, extra: dict | 
         new_tokens=len(token_ids),
         ttft_s=ttft_s,
         total_s=total_s,
-        decode_tokens_per_s=_decode_tokens_per_s(len(token_ids), total_s, ttft_s),
+        decode_tokens_per_s=decode_tokens_per_s(
+            len(token_ids), total_s, ttft_s, streamer.last_token_s()
+        ),
         acceptance_rate=None,
         proposed_tokens=None,
         accepted_tokens=None,

@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 
 from src.models import HF_TOKEN_ENV_NAMES, apply_hf_token_from_env
 from src.prompts import load_all_prompts, load_group
+from src.timing import FirstTokenStreamer, decode_tokens_per_s
 
 
 class PromptFileTests(unittest.TestCase):
@@ -129,6 +130,38 @@ class HfTokenEnvTests(unittest.TestCase):
             os.environ.pop("HF_TOKEN", None)
             if saved.get("HF_TOKEN"):
                 os.environ["HF_TOKEN"] = saved["HF_TOKEN"]
+
+
+class DecodeTimingTests(unittest.TestCase):
+    def test_normal_decode_rate_uses_time_after_ttft(self):
+        rate = decode_tokens_per_s(new_tokens=8, total_s=0.30, ttft_s=0.10, last_token_s=0.29)
+        self.assertAlmostEqual(rate, 7 / 0.20)
+
+    def test_one_burst_finish_does_not_invent_a_decode_rate(self):
+        # Matches the broken factual-01 / factual-05 draft-8 rows: TTFT is
+        # recorded when the only assisted round flushes every new token.
+        rate = decode_tokens_per_s(
+            new_tokens=8,
+            total_s=0.259793,
+            ttft_s=0.258852,
+            last_token_s=0.258852,
+        )
+        self.assertIsNone(rate)
+
+    def test_streamer_skips_prompt_and_records_first_and_last_new_token(self):
+        streamer = FirstTokenStreamer(prompt_len=4)
+        streamer.start()
+        streamer.put([1, 2, 3, 4])
+        self.assertIsNone(streamer.ttft_s())
+        streamer.put([10, 11, 12])
+        first = streamer.ttft_s()
+        last = streamer.last_token_s()
+        self.assertIsNotNone(first)
+        self.assertEqual(first, last)
+        self.assertEqual(streamer.new_tokens_streamed, 3)
+        streamer.put([13])
+        self.assertGreaterEqual(streamer.last_token_s(), first)
+        self.assertEqual(streamer.new_tokens_streamed, 4)
 
 
 class PromptJsonTests(unittest.TestCase):
