@@ -42,6 +42,8 @@ modal token new
 
 If you already have a token, `modal token set --token-id ... --token-secret ...` also works. Do not paste the secret into the writeup.
 
+The Modal function attaches the Modal secret `huggingface-secret`. The code reads the first match among `HF_TOKEN`, `HUGGING_FACE_HUB_TOKEN`, and `HUGGINGFACE_TOKEN`, then copies that value into `HF_TOKEN` for Hugging Face downloads. It never prints the token.
+
 Exact command, from the repo root:
 
 ```bash

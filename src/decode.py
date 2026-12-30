@@ -92,11 +92,12 @@ def generate_hf_assisted(
     draft_length: int,
 ) -> DecodeResult:
     configure_draft_for_fixed_length(draft, draft_length)
-    extra = {
-        "assistant_model": draft,
-        "tokenizer": tokenizer,
-        "assistant_tokenizer": draft_tokenizer,
-    }
+    # Qwen2.5-0.5B and Qwen2.5-1.5B share a tokenizer. Current transformers
+    # raises if assistant_tokenizer is passed for a same-tokenizer pair.
+    extra = {"assistant_model": draft}
+    if getattr(tokenizer, "vocab_size", None) != getattr(draft_tokenizer, "vocab_size", None):
+        extra["tokenizer"] = tokenizer
+        extra["assistant_tokenizer"] = draft_tokenizer
     with track_acceptance() as tracker:
         result = _run_generate(target, encoded, tokenizer, max_new_tokens, extra=extra)
     result.backend = "hf_assisted"

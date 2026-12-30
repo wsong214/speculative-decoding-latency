@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from src.models import HF_TOKEN_ENV_NAMES, apply_hf_token_from_env
 from src.prompts import load_all_prompts, load_group
 
 
@@ -63,6 +64,13 @@ class ModalAndFillTests(unittest.TestCase):
         text = (ROOT / "modal_lab.py").read_text(encoding="utf-8")
         self.assertIn('REQUESTED_GPU = "T4"', text)
         self.assertIn("gpu=REQUESTED_GPU", text)
+        self.assertIn('HF_SECRET_NAME = "huggingface-secret"', text)
+        self.assertIn("modal.Secret.from_name(HF_SECRET_NAME)", text)
+
+    def test_assisted_generate_omits_assistant_tokenizer_for_shared_vocab(self):
+        text = (ROOT / "src" / "decode.py").read_text(encoding="utf-8")
+        self.assertIn('extra = {"assistant_model": draft}', text)
+        self.assertNotIn('"assistant_tokenizer": draft_tokenizer,\n    }', text)
 
     def test_modal_wrapper_fails_without_auth(self):
         env = os.environ.copy()
@@ -96,6 +104,31 @@ class ModalAndFillTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         combined = (result.stderr + result.stdout).lower()
         self.assertIn("not measured", combined)
+
+
+class HfTokenEnvTests(unittest.TestCase):
+    def test_apply_hf_token_reads_usual_names_without_printing(self):
+        self.assertEqual(
+            HF_TOKEN_ENV_NAMES,
+            ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HUGGINGFACE_TOKEN"),
+        )
+        saved = {name: os.environ.get(name) for name in HF_TOKEN_ENV_NAMES}
+        try:
+            for name in HF_TOKEN_ENV_NAMES:
+                os.environ.pop(name, None)
+            os.environ["HUGGINGFACE_TOKEN"] = "test-token-not-a-real-secret"
+            used = apply_hf_token_from_env(required=True)
+            self.assertEqual(used, "HUGGINGFACE_TOKEN")
+            self.assertEqual(os.environ["HF_TOKEN"], "test-token-not-a-real-secret")
+        finally:
+            for name, value in saved.items():
+                if value is None:
+                    os.environ.pop(name, None)
+                else:
+                    os.environ[name] = value
+            os.environ.pop("HF_TOKEN", None)
+            if saved.get("HF_TOKEN"):
+                os.environ["HF_TOKEN"] = saved["HF_TOKEN"]
 
 
 class PromptJsonTests(unittest.TestCase):

@@ -2,10 +2,33 @@
 
 from __future__ import annotations
 
+import os
+
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from src.config import DRAFT_MODEL_ID, TARGET_MODEL_ID
+
+# Read these names from the environment or the Modal secret. The first match
+# is copied into HF_TOKEN for Hugging Face downloads. Values are never printed.
+HF_TOKEN_ENV_NAMES = ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HUGGINGFACE_TOKEN")
+
+
+def apply_hf_token_from_env(required: bool = False) -> str | None:
+    """Copy a Hugging Face token into HF_TOKEN. Return the env var name used."""
+    for name in HF_TOKEN_ENV_NAMES:
+        value = os.environ.get(name)
+        if value:
+            os.environ["HF_TOKEN"] = value
+            os.environ["HUGGING_FACE_HUB_TOKEN"] = value
+            return name
+    if required:
+        raise RuntimeError(
+            "No Hugging Face token found. Set one of: "
+            + ", ".join(HF_TOKEN_ENV_NAMES)
+            + ". On Modal, attach the secret huggingface-secret with one of those keys."
+        )
+    return None
 
 
 def require_cuda() -> torch.device:
@@ -24,6 +47,7 @@ def gpu_name() -> str:
 
 
 def load_tokenizer():
+    apply_hf_token_from_env()
     tokenizer = AutoTokenizer.from_pretrained(TARGET_MODEL_ID)
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -31,6 +55,7 @@ def load_tokenizer():
 
 
 def load_draft_tokenizer():
+    apply_hf_token_from_env()
     tokenizer = AutoTokenizer.from_pretrained(DRAFT_MODEL_ID)
     if tokenizer.pad_token_id is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -40,7 +65,7 @@ def load_draft_tokenizer():
 def _load_causal_lm(model_id: str, device: torch.device):
     model = AutoModelForCausalLM.from_pretrained(
         model_id,
-        torch_dtype=torch.float16,
+        dtype=torch.float16,
     )
     model.to(device)
     model.eval()
