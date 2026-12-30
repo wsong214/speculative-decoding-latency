@@ -1,0 +1,22 @@
+[
+  {
+    "id": "awkward-01",
+    "text": "Invent 12 unique nonsense identifiers that look like random hashes, then write a short Python module that uses each identifier exactly once as a function name. Do not reuse ordinary English words. This is the awkward high-entropy case for the lab."
+  },
+  {
+    "id": "awkward-02",
+    "text": "Output 40 random-looking hexadecimal tokens separated by spaces. Do not explain them. Do not use a repeating pattern."
+  },
+  {
+    "id": "awkward-03",
+    "text": "Write a tiny interpreter in Python for a made-up language whose only keywords are glorp, nesh, and vell. Define the grammar yourself and keep the code short."
+  },
+  {
+    "id": "awkward-04",
+    "text": "Continue this minified snippet with 8 more unique obfuscated statements: a=lambda x:x;b=lambda y:y[::-1];"
+  },
+  {
+    "id": "awkward-05",
+    "text": "List 15 invented chemical-style names that are not real compounds, each on its own line, with no commentary."
+  }
+]

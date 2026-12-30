@@ -1,0 +1,22 @@
+[
+  {"id": "code-01", "text": "Write a Python function reverse_string(s) that returns the reverse of s. Include a short docstring."},
+  {"id": "code-02", "text": "Write a Python function is_palindrome(s) that ignores case and spaces."},
+  {"id": "code-03", "text": "Write a Python function factorial(n) using a loop, not recursion."},
+  {"id": "code-04", "text": "Write a Python function unique_preserve_order(items) that removes duplicates and keeps first-seen order."},
+  {"id": "code-05", "text": "Write a Python function fizzbuzz(n) that returns a list of strings for 1 through n."},
+  {"id": "code-06", "text": "Write a Python function count_vowels(s) that counts a, e, i, o, u in either case."},
+  {"id": "code-07", "text": "Write a Python function merge_sorted(a, b) that merges two already sorted lists."},
+  {"id": "code-08", "text": "Write a Python function flatten(nested) that flattens one level of a list of lists."},
+  {"id": "code-09", "text": "Write a Python function word_count(text) that returns a dict of lowercase word frequencies."},
+  {"id": "code-10", "text": "Write a Python function clamp(x, lo, hi) that limits x to the inclusive range [lo, hi]."},
+  {"id": "code-11", "text": "Write a Python function running_sum(nums) that returns the prefix sums of a list of numbers."},
+  {"id": "code-12", "text": "Write a Python function binary_search(nums, target) that returns the index or -1."},
+  {"id": "code-13", "text": "Write a Python function chunk(items, size) that splits a list into chunks of length size."},
+  {"id": "code-14", "text": "Write a Python function transpose(matrix) for a rectangular list of lists."},
+  {"id": "code-15", "text": "Write a Python function gcd(a, b) using the Euclidean algorithm."},
+  {"id": "code-16", "text": "Write a Python function is_anagram(a, b) that ignores case and non-letters."},
+  {"id": "code-17", "text": "Write a Python function moving_average(nums, window) that returns simple moving averages."},
+  {"id": "code-18", "text": "Write a Python function parse_csv_line(line) that splits on commas and strips whitespace."},
+  {"id": "code-19", "text": "Write a Python class Stack with push, pop, and peek methods."},
+  {"id": "code-20", "text": "Write a Python function two_sum(nums, target) that returns the indices of two numbers that add to target."}
+]

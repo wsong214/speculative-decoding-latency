@@ -1,0 +1,22 @@
+[
+  {"id": "factual-01", "text": "What is the capital of France? Answer in one short sentence."},
+  {"id": "factual-02", "text": "How many continents are there? Answer with the number and a brief list."},
+  {"id": "factual-03", "text": "What gas do plants absorb from the air during photosynthesis?"},
+  {"id": "factual-04", "text": "Who wrote Romeo and Juliet? Answer in one sentence."},
+  {"id": "factual-05", "text": "What is the chemical symbol for gold?"},
+  {"id": "factual-06", "text": "How many sides does a hexagon have?"},
+  {"id": "factual-07", "text": "What is the largest ocean on Earth?"},
+  {"id": "factual-08", "text": "In which year did the first manned Moon landing happen?"},
+  {"id": "factual-09", "text": "What is the boiling point of water at standard atmospheric pressure in Celsius?"},
+  {"id": "factual-10", "text": "Which planet is known as the Red Planet?"},
+  {"id": "factual-11", "text": "What is the square root of 81?"},
+  {"id": "factual-12", "text": "Name the process by which liquid water becomes water vapor."},
+  {"id": "factual-13", "text": "What is the currency of Japan?"},
+  {"id": "factual-14", "text": "How many minutes are in a full day?"},
+  {"id": "factual-15", "text": "Which organ pumps blood through the human body?"},
+  {"id": "factual-16", "text": "What is the freezing point of water in Fahrenheit?"},
+  {"id": "factual-17", "text": "Who painted the Mona Lisa?"},
+  {"id": "factual-18", "text": "What is the hardest natural substance on Earth?"},
+  {"id": "factual-19", "text": "How many players are on the field for one soccer team during play?"},
+  {"id": "factual-20", "text": "What is the tallest mountain above sea level?"}
+]

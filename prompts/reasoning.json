@@ -1,0 +1,22 @@
+[
+  {"id": "reasoning-01", "text": "A bat and a ball cost $1.10 together. The bat costs $1.00 more than the ball. How much does the ball cost? Show the steps."},
+  {"id": "reasoning-02", "text": "If it takes 5 machines 5 minutes to make 5 widgets, how long would 100 machines take to make 100 widgets? Explain."},
+  {"id": "reasoning-03", "text": "Sally has 3 brothers. Each brother has 2 sisters. How many sisters does Sally have? Explain."},
+  {"id": "reasoning-04", "text": "A farmer has 17 sheep. All but 9 run away. How many sheep are left? Explain."},
+  {"id": "reasoning-05", "text": "You have 8 identical-looking balls. One is heavier. Using a balance scale twice, how do you find the heavy ball?"},
+  {"id": "reasoning-06", "text": "A lily pad doubles in area every day and covers the lake in 48 days. On which day was the lake half covered? Explain."},
+  {"id": "reasoning-07", "text": "Three boxes are labeled apples, oranges, and mixed, but every label is wrong. You may draw one fruit from one box. How do you label all three?"},
+  {"id": "reasoning-08", "text": "If yesterday was two days before Thursday, what day is tomorrow? Show the reasoning."},
+  {"id": "reasoning-09", "text": "A clerk is 3 times as old as a student. In 12 years the clerk will be twice as old as the student. How old are they now?"},
+  {"id": "reasoning-10", "text": "You need to measure exactly 4 liters using a 3-liter jug and a 5-liter jug. Give the steps."},
+  {"id": "reasoning-11", "text": "All roses are flowers. Some flowers fade quickly. Can we conclude that some roses fade quickly? Explain."},
+  {"id": "reasoning-12", "text": "A train leaves at 3:00 and travels 60 km/h. Another leaves the same station at 4:00 and travels 80 km/h on the same route. When does the second train catch the first?"},
+  {"id": "reasoning-13", "text": "There are 3 switches downstairs and 3 bulbs upstairs. Each switch controls one bulb. You may go upstairs once. How do you match switches to bulbs?"},
+  {"id": "reasoning-14", "text": "What is the next number in 2, 6, 12, 20, 30, ...? Explain the pattern."},
+  {"id": "reasoning-15", "text": "If some bloops are razzies and all razzies are lazzies, are some bloops definitely lazzies? Explain."},
+  {"id": "reasoning-16", "text": "A man looks at a portrait and says, \"Brothers and sisters I have none, but that man's father is my father's son.\" Who is in the portrait?"},
+  {"id": "reasoning-17", "text": "You have 12 coins, one of which is counterfeit and lighter or heavier. With a balance scale used 3 times, can you find it? Outline the first weighing."},
+  {"id": "reasoning-18", "text": "A snail climbs 3 meters each day and slips 2 meters each night. The well is 10 meters deep. On which day does it get out?"},
+  {"id": "reasoning-19", "text": "If two typists can type two pages in two minutes, how many typists does it take to type 18 pages in six minutes? Explain."},
+  {"id": "reasoning-20", "text": "Four people need to cross a bridge at night with one flashlight. Times are 1, 2, 5, and 10 minutes. At most two can cross at once. What is the minimum total time?"}
+]
