@@ -1,0 +1,249 @@
+prompt_id,group,draft_length,backend,match,baseline_tokens,spec_tokens,baseline_text,spec_text
+factual-01,factual,2,hf_assisted,True,8,8,The capital of France is Paris.,The capital of France is Paris.
+factual-01,factual,4,hf_assisted,True,8,8,The capital of France is Paris.,The capital of France is Paris.
+factual-01,factual,8,hf_assisted,True,8,8,The capital of France is Paris.,The capital of France is Paris.
+factual-02,factual,2,hf_assisted,True,42,42,"There are 7 continents. Here is a brief list:
+
+1. Asia
+2. Africa
+3. North America
+4. South America
+5. Antarctica
+6. Europe
+7. Australia","There are 7 continents. Here is a brief list:
+
+1. Asia
+2. Africa
+3. North America
+4. South America
+5. Antarctica
+6. Europe
+7. Australia"
+factual-02,factual,4,hf_assisted,True,42,42,"There are 7 continents. Here is a brief list:
+
+1. Asia
+2. Africa
+3. North America
+4. South America
+5. Antarctica
+6. Europe
+7. Australia","There are 7 continents. Here is a brief list:
+
+1. Asia
+2. Africa
+3. North America
+4. South America
+5. Antarctica
+6. Europe
+7. Australia"
+factual-02,factual,8,hf_assisted,True,42,42,"There are 7 continents. Here is a brief list:
+
+1. Asia
+2. Africa
+3. North America
+4. South America
+5. Antarctica
+6. Europe
+7. Australia","There are 7 continents. Here is a brief list:
+
+1. Asia
+2. Africa
+3. North America
+4. South America
+5. Antarctica
+6. Europe
+7. Australia"
+reasoning-01,reasoning,2,hf_assisted,True,64,64,"Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1.00 more than the ball, so the cost of the bat is \( x + 1.00 \) dollars.
+
+The total cost of the bat and the ball together is $","Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1.00 more than the ball, so the cost of the bat is \( x + 1.00 \) dollars.
+
+The total cost of the bat and the ball together is $"
+reasoning-01,reasoning,4,hf_assisted,True,64,64,"Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1.00 more than the ball, so the cost of the bat is \( x + 1.00 \) dollars.
+
+The total cost of the bat and the ball together is $","Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1.00 more than the ball, so the cost of the bat is \( x + 1.00 \) dollars.
+
+The total cost of the bat and the ball together is $"
+reasoning-01,reasoning,8,hf_assisted,True,64,64,"Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1.00 more than the ball, so the cost of the bat is \( x + 1.00 \) dollars.
+
+The total cost of the bat and the ball together is $","Let's denote the cost of the ball as \( x \) dollars. According to the problem, the bat costs $1.00 more than the ball, so the cost of the bat is \( x + 1.00 \) dollars.
+
+The total cost of the bat and the ball together is $"
+reasoning-02,reasoning,2,hf_assisted,True,64,64,"To solve this problem, we need to understand the relationship between the number of machines, the time taken, and the number of widgets produced.
+
+First, let's analyze the given information:
+- 5 machines take 5 minutes to make 5 widgets.
+
+From this, we can deduce that:
+- Each machine takes","To solve this problem, we need to understand the relationship between the number of machines, the time taken, and the number of widgets produced.
+
+First, let's analyze the given information:
+- 5 machines take 5 minutes to make 5 widgets.
+
+From this, we can deduce that:
+- Each machine takes"
+reasoning-02,reasoning,4,hf_assisted,True,64,64,"To solve this problem, we need to understand the relationship between the number of machines, the time taken, and the number of widgets produced.
+
+First, let's analyze the given information:
+- 5 machines take 5 minutes to make 5 widgets.
+
+From this, we can deduce that:
+- Each machine takes","To solve this problem, we need to understand the relationship between the number of machines, the time taken, and the number of widgets produced.
+
+First, let's analyze the given information:
+- 5 machines take 5 minutes to make 5 widgets.
+
+From this, we can deduce that:
+- Each machine takes"
+reasoning-02,reasoning,8,hf_assisted,True,64,64,"To solve this problem, we need to understand the relationship between the number of machines, the time taken, and the number of widgets produced.
+
+First, let's analyze the given information:
+- 5 machines take 5 minutes to make 5 widgets.
+
+From this, we can deduce that:
+- Each machine takes","To solve this problem, we need to understand the relationship between the number of machines, the time taken, and the number of widgets produced.
+
+First, let's analyze the given information:
+- 5 machines take 5 minutes to make 5 widgets.
+
+From this, we can deduce that:
+- Each machine takes"
+code-01,code,2,hf_assisted,True,64,64,"Certainly! Below is a Python function `reverse_string(s)` that takes a string `s` as input and returns its reverse. I've also included a docstring to explain the function's purpose and usage.
+
+```python
+def reverse_string(s):
+    """"""
+    Returns the reverse of the given string s.
+
+    Parameters","Certainly! Below is a Python function `reverse_string(s)` that takes a string `s` as input and returns its reverse. I've also included a docstring to explain the function's purpose and usage.
+
+```python
+def reverse_string(s):
+    """"""
+    Returns the reverse of the given string s.
+
+    Parameters"
+code-01,code,4,hf_assisted,True,64,64,"Certainly! Below is a Python function `reverse_string(s)` that takes a string `s` as input and returns its reverse. I've also included a docstring to explain the function's purpose and usage.
+
+```python
+def reverse_string(s):
+    """"""
+    Returns the reverse of the given string s.
+
+    Parameters","Certainly! Below is a Python function `reverse_string(s)` that takes a string `s` as input and returns its reverse. I've also included a docstring to explain the function's purpose and usage.
+
+```python
+def reverse_string(s):
+    """"""
+    Returns the reverse of the given string s.
+
+    Parameters"
+code-01,code,8,hf_assisted,True,64,64,"Certainly! Below is a Python function `reverse_string(s)` that takes a string `s` as input and returns its reverse. I've also included a docstring to explain the function's purpose and usage.
+
+```python
+def reverse_string(s):
+    """"""
+    Returns the reverse of the given string s.
+
+    Parameters","Certainly! Below is a Python function `reverse_string(s)` that takes a string `s` as input and returns its reverse. I've also included a docstring to explain the function's purpose and usage.
+
+```python
+def reverse_string(s):
+    """"""
+    Returns the reverse of the given string s.
+
+    Parameters"
+code-02,code,2,hf_assisted,True,64,64,"Certainly! Below is a Python function `is_palindrome(s)` that checks if a given string `s` is a palindrome, ignoring case and spaces:
+
+```python
+def is_palindrome(s):
+    # Remove spaces and convert to lowercase
+    cleaned_s = ''.join(c.lower() for c in s if c","Certainly! Below is a Python function `is_palindrome(s)` that checks if a given string `s` is a palindrome, ignoring case and spaces:
+
+```python
+def is_palindrome(s):
+    # Remove spaces and convert to lowercase
+    cleaned_s = ''.join(c.lower() for c in s if c"
+code-02,code,4,hf_assisted,True,64,64,"Certainly! Below is a Python function `is_palindrome(s)` that checks if a given string `s` is a palindrome, ignoring case and spaces:
+
+```python
+def is_palindrome(s):
+    # Remove spaces and convert to lowercase
+    cleaned_s = ''.join(c.lower() for c in s if c","Certainly! Below is a Python function `is_palindrome(s)` that checks if a given string `s` is a palindrome, ignoring case and spaces:
+
+```python
+def is_palindrome(s):
+    # Remove spaces and convert to lowercase
+    cleaned_s = ''.join(c.lower() for c in s if c"
+code-02,code,8,hf_assisted,False,64,64,"Certainly! Below is a Python function `is_palindrome(s)` that checks if a given string `s` is a palindrome, ignoring case and spaces:
+
+```python
+def is_palindrome(s):
+    # Remove spaces and convert to lowercase
+    cleaned_s = ''.join(c.lower() for c in s if c","Certainly! Below is a Python function `is_palindrome(s)` that checks if a given string `s` is a palindrome, ignoring case and spaces:
+
+```python
+def is_palindrome(s):
+    # Remove spaces and convert to lowercase
+    cleaned_s = s.replace("" "", """").lower()
+    
+    # Check"
+awkward-01,awkward,2,hf_assisted,True,64,64,"```python
+import random
+
+def _1234567890():
+    return random.randint(1, 1000000)
+
+def abcdefghijkl():
+    return random.randint(1, 1000000)
+
+def 12345","```python
+import random
+
+def _1234567890():
+    return random.randint(1, 1000000)
+
+def abcdefghijkl():
+    return random.randint(1, 1000000)
+
+def 12345"
+awkward-01,awkward,4,hf_assisted,True,64,64,"```python
+import random
+
+def _1234567890():
+    return random.randint(1, 1000000)
+
+def abcdefghijkl():
+    return random.randint(1, 1000000)
+
+def 12345","```python
+import random
+
+def _1234567890():
+    return random.randint(1, 1000000)
+
+def abcdefghijkl():
+    return random.randint(1, 1000000)
+
+def 12345"
+awkward-01,awkward,8,hf_assisted,True,64,64,"```python
+import random
+
+def _1234567890():
+    return random.randint(1, 1000000)
+
+def abcdefghijkl():
+    return random.randint(1, 1000000)
+
+def 12345","```python
+import random
+
+def _1234567890():
+    return random.randint(1, 1000000)
+
+def abcdefghijkl():
+    return random.randint(1, 1000000)
+
+def 12345"
+awkward-02,awkward,2,hf_assisted,True,64,64,895048656c6c6f20546865204461746520466f7220436f6c6c65737420436f6c,895048656c6c6f20546865204461746520466f7220436f6c6c65737420436f6c
+awkward-02,awkward,4,hf_assisted,True,64,64,895048656c6c6f20546865204461746520466f7220436f6c6c65737420436f6c,895048656c6c6f20546865204461746520466f7220436f6c6c65737420436f6c
+awkward-02,awkward,8,hf_assisted,True,64,64,895048656c6c6f20546865204461746520466f7220436f6c6c65737420436f6c,895048656c6c6f20546865204461746520466f7220436f6c6c65737420436f6c

@@ -1,0 +1,17 @@
+{
+  "finished_at_utc": "2026-12-30T01:28:54.401129+00:00",
+  "gpu_name": "Tesla T4",
+  "dtype": "float16",
+  "backend": "hf_assisted",
+  "backend_note": "Default backend: Hugging Face assisted generation.",
+  "target_model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "draft_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "draft_lengths": [
+    2,
+    4,
+    8
+  ],
+  "max_new_tokens": 64,
+  "n_rows": 260,
+  "cuda_available": true
+}
