@@ -15,8 +15,6 @@ from src.config import (
     DTYPE_NAME,
     MAX_NEW_TOKENS,
     RAW_CSV_PATH,
-    RUN_META_PATH,
-    SUMMARY_CSV_PATH,
     TARGET_MODEL_ID,
     WARMUP_NEW_TOKENS,
 )
@@ -115,6 +113,8 @@ def run_experiment(
     prefer_vllm: bool = False,
     raw_csv_path: Path = RAW_CSV_PATH,
     max_new_tokens: int = MAX_NEW_TOKENS,
+    summary_csv_path: Path | None = None,
+    run_meta_path: Path | None = None,
 ) -> Path:
     device = require_cuda()
     backend, backend_note = choose_backend(prefer_vllm)
@@ -157,7 +157,9 @@ def run_experiment(
         writer.writeheader()
         writer.writerows(rows)
 
-    write_summary(rows, SUMMARY_CSV_PATH)
+    summary_csv_path = summary_csv_path or raw_csv_path.with_name("summary.csv")
+    run_meta_path = run_meta_path or raw_csv_path.with_name("run_meta.json")
+    write_summary(rows, summary_csv_path)
     meta = {
         "finished_at_utc": datetime.now(timezone.utc).isoformat(),
         "gpu_name": gpu,
@@ -171,7 +173,7 @@ def run_experiment(
         "n_rows": len(rows),
         "cuda_available": bool(torch.cuda.is_available()),
     }
-    RUN_META_PATH.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    run_meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return raw_csv_path
 
 

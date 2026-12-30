@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -55,6 +56,46 @@ class PlotScriptTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         combined = result.stderr + result.stdout
         self.assertIn("CUDA", combined)
+
+
+class ModalAndFillTests(unittest.TestCase):
+    def test_modal_app_requests_t4(self):
+        text = (ROOT / "modal_lab.py").read_text(encoding="utf-8")
+        self.assertIn('REQUESTED_GPU = "T4"', text)
+        self.assertIn("gpu=REQUESTED_GPU", text)
+
+    def test_modal_wrapper_fails_without_auth(self):
+        env = os.environ.copy()
+        env.pop("MODAL_TOKEN_ID", None)
+        env.pop("MODAL_TOKEN_SECRET", None)
+        # The wrapper also accepts ~/.modal.toml. If that file exists on the
+        # machine, skip this check rather than launching a paid GPU run.
+        if (Path.home() / ".modal.toml").exists():
+            self.skipTest("Modal config is present")
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "run_on_modal.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+            env=env,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        combined = (result.stderr + result.stdout).lower()
+        self.assertIn("not measured", combined)
+
+    def test_fill_writeup_fails_without_csv(self):
+        csv_path = ROOT / "results" / "raw_runs.csv"
+        if csv_path.exists():
+            self.skipTest("A real CSV is already present")
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "fill_writeup_from_csv.py")],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        combined = (result.stderr + result.stdout).lower()
+        self.assertIn("not measured", combined)
 
 
 class PromptJsonTests(unittest.TestCase):

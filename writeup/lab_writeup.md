@@ -2,13 +2,13 @@
 
 I did this as a semester experiment while learning inference, not as a product demo. The question I wanted to answer is practical: with a small draft model and a slightly larger target model, when does speculative decoding reduce decode latency, and when do rejected draft tokens make it slower than running the target alone?
 
-GPU numbers are not measured yet. I have not run this on a T4, so every results table below is empty. I am leaving the cells blank rather than filling them with guessed rates or latencies.
+GPU numbers are not measured yet. No GPU run has finished, so every results table below is empty. I am leaving the cells blank rather than filling them with guessed rates or latencies.
 
 ## Setup
 
 - Draft: `Qwen/Qwen2.5-0.5B-Instruct`
 - Target: `Qwen/Qwen2.5-1.5B-Instruct`
-- Device planned: one Colab T4, float16
+- Device planned: one GPU, float16. The Modal path requests a T4. Colab T4 is the other run path.
 - Baseline: target-only greedy decoding
 - Speculative path: Hugging Face assisted generation, constant draft length, greedy verification
 - Draft lengths: 2, 4, 8

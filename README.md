@@ -2,7 +2,7 @@
 
 This is a semester experiment from a course on inference. I wanted to see, with two small public models, when a draft model actually makes greedy decoding faster, and when rejected draft tokens make it slower than running the target alone.
 
-GPU numbers are not measured yet. This machine did not have a T4 when the repo was written, so the tables in the writeup are blank on purpose.
+GPU numbers are not measured yet. No GPU run has finished, so the tables in the writeup are blank on purpose.
 
 ## Question
 
@@ -23,7 +23,46 @@ Qwen's published `generation_config.json` turns sampling on. Every timed call in
 
 ## How to run it
 
-On a Colab T4:
+### Modal GPU
+
+The Modal function requests a **T4**. Modal offers T4, and both Qwen2.5 checkpoints fit on one T4 in float16. The recorded CSV stores the GPU name that actually ran.
+
+Install:
+
+```bash
+pip install -r requirements.txt
+pip install modal
+```
+
+Auth:
+
+```bash
+modal token new
+```
+
+If you already have a token, `modal token set --token-id ... --token-secret ...` also works. Do not paste the secret into the writeup.
+
+Exact command, from the repo root:
+
+```bash
+modal run modal_lab.py
+```
+
+That one command runs the correctness check, the full sweep (baseline, draft lengths 2/4/8, factual/reasoning/code plus the awkward group), writes the CSVs, and redraws the chart. The local entrypoint copies those files back to `results/` and `figures/`.
+
+`python scripts/run_on_modal.py` is the same launch path. If Modal auth is missing, it exits and says GPU numbers are still not measured.
+
+This is an ephemeral `modal run`. It does not deploy a public app.
+
+After a real run finishes:
+
+```bash
+python scripts/fill_writeup_from_csv.py
+```
+
+That script fills the writeup only from `results/raw_runs.csv`. If the CSV is missing, it refuses.
+
+### Colab T4
 
 1. Upload this folder, or copy it from Drive.
 2. Open `notebooks/speculative_decoding_lab.ipynb`.
@@ -38,6 +77,8 @@ python scripts/check_correctness.py
 python scripts/run_experiment.py
 python scripts/plot_from_csv.py
 ```
+
+On Modal, `modal run modal_lab.py` writes the same files.
 
 `scripts/run_experiment.py` writes:
 
